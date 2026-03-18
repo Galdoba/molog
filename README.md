@@ -1,4 +1,4 @@
-# molog - MOdular LOGger
+# molog - MOdular LOGger (WIP)
 
 A modular wrapper around Go's standard library `log/slog` package with flexible configuration options and extensible module system.
 

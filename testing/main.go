@@ -6,8 +6,6 @@ import (
 	"time"
 
 	"github.com/Galdoba/molog"
-	"github.com/Galdoba/molog/modules/asyncmod"
-	"github.com/Galdoba/molog/modules/rotatemod"
 )
 
 func main() {
@@ -15,27 +13,10 @@ func main() {
 	logr, err := molog.New(
 		molog.WithHandlerType(molog.HANDLER_JSON),
 		molog.WithWriter("file", f),
-		molog.WithModuleAsync(asyncmod.Config{
-			Routines:    1,
-			Buffer:      0,
-			LogOverflow: false,
-		}),
-		molog.WithModuleRotate(rotatemod.Config{
-			SizeMB:        0,
-			AgeHours:      0,
-			RecordsInFile: 10,
-			OnSignalUP:    false,
-			Archive: rotatemod.Archive{
-				Directory:     "",
-				FilePrefix:    "",
-				FileSuffix:    "",
-				FileExtention: ".bak",
-			},
-		}),
 	)
 	fmt.Println(err)
 	logr.Info("log message")
-	for i := 0; i < 15; i++ {
+	for i := range 15 {
 		logr.Info(fmt.Sprintf("message %d", i))
 		time.Sleep(time.Millisecond * 300)
 		fmt.Println(i)

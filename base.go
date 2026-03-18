@@ -3,7 +3,6 @@ package molog
 import (
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -153,16 +152,9 @@ func (l *loggerBase) WithGroup(name string) Logger {
 	}
 }
 func (l *loggerBase) log(ctx context.Context, level Level, msg string, args ...any) {
-	//async module
-	fmt.Println("log start")
-	if l.cfg.async != nil && l.cfg.async.Log(l.slog, ctx, level, msg, args...) {
-		return
-	}
-	switch l.cfg.async.Log(l.slog, ctx, level, msg, args...) {
+	switch (l.cfg.async != nil) && (l.cfg.async.Log(l.slog, ctx, level, msg, args...)) {
 	case true:
-		fmt.Println("async success")
 	case false:
-		fmt.Println("asunc failed")
 		//base
 		if ctx == nil {
 			ctx = context.Background()
@@ -179,7 +171,6 @@ func (l *loggerBase) log(ctx context.Context, level Level, msg string, args ...a
 
 		r := slog.NewRecord(time.Now(), level, msg, pc)
 		r.Add(args...)
-		fmt.Println("log handle")
 		_ = l.Handler().Handle(ctx, r)
 	}
 
@@ -190,7 +181,6 @@ func (l *loggerBase) log(ctx context.Context, level Level, msg string, args ...a
 			l.log(ctx, LevelError, "log file rotation failed", "error", err) //should call eventbus or fallback (not implemented)
 		}
 	}
-	fmt.Println("log finish")
 }
 
 func (l *loggerBase) logAttrs(ctx context.Context, level Level, msg string, attrs ...slog.Attr) {

@@ -150,7 +150,6 @@ func (m *Module) Log(l *slog.Logger, ctx context.Context, level slog.Level, msg 
 	if !m.enabled {
 		return false
 	}
-	fmt.Println("async is ON")
 	if ctx == nil {
 		ctx = context.Background()
 	}
@@ -171,14 +170,12 @@ func (m *Module) Log(l *slog.Logger, ctx context.Context, level slog.Level, msg 
 
 	select {
 	case m.recordCh <- r:
-		fmt.Println("asunc message sent")
 	default:
 		if m.logOverflow {
 			l.Warn("log overflow")
 			return false
 		}
 	}
-	fmt.Println("async done")
 	return true
 }
 
