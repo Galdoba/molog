@@ -2,7 +2,6 @@ package molog
 
 import (
 	"context"
-	"errors"
 	"io"
 	"log/slog"
 	"os"
@@ -82,7 +81,8 @@ func New(opts ...Option) (Logger, error) {
 			},
 		})
 	case HANDLER_CUSTOM:
-		return nil, errors.New("custom handlers not implemented")
+		// return nil, errors.New("custom handlers not implemented")
+		handler = cfg.base.customHandler
 	default:
 		handler = slog.NewJSONHandler(cfg.base.designatedWriter, &slog.HandlerOptions{
 			AddSource: cfg.base.addSource,

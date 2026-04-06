@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"os"
 	"time"
 
@@ -9,10 +10,18 @@ import (
 )
 
 func main() {
-	f, _ := os.OpenFile("./testLog.log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0666)
+	// _, _ := os.OpenFile("./testLog.log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0666)
 	logr, err := molog.New(
-		molog.WithHandlerType(molog.HANDLER_JSON),
-		molog.WithWriter("file", f),
+		molog.WithCustomHandler(slog.NewMultiHandler(
+			slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{
+				AddSource: false,
+				Level:     slog.LevelDebug,
+			}),
+			slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{
+				AddSource: false,
+				Level:     slog.LevelDebug,
+			}),
+		)),
 	)
 	fmt.Println(err)
 	logr.Info("log message")
